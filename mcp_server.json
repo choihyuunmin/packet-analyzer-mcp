@@ -1,0 +1,20 @@
+{
+  "globalShortcut": "Cmd+Space",
+  "mcpServers": {
+    "packet-analyzer-server": {
+      "command": "uv",
+      "args": ["run", "--directory", "/Users/choi/Workspace/packet-analyzer-mcp", "python", "-m", "server.server"],
+      "env": {
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_DB": "packet_analyzer",
+        "POSTGRES_USER": "packet_user",
+        "POSTGRES_PASSWORD": "packet_password",
+        "KAFKA_BROKERS": "localhost:9092",
+        "KAFKA_TOPIC": "packet_topic",
+        "KAFKA_GROUP_ID": "packet_analyzer_group",
+        "PYTHONPATH": "/Users/choi/Workspace/packet-analyzer-mcp"
+      }
+    }
+  }
+}
