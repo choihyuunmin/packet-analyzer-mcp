@@ -1,0 +1,16 @@
+{
+  "globalShortcut": "Cmd+Space",
+  "mcpServers": {
+    "packet-analyzer-client": {
+      "command": "uv",
+      "args": ["run", "--directory", "/home/choi/packet-analyzer-mcp", "python", "-m", "client.client"],
+      "env": {
+        "KAFKA_BROKERS": "localhost:9092",
+        "KAFKA_TOPIC": "packet_topic",
+        "CLIENT_ID": "choi1",
+        "PYTHONPATH": "/home/choi/packet-analyzer-mcp"
+      }
+    }
+  }
+}
+

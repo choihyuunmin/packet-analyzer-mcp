@@ -7,8 +7,8 @@ from mcp.server import Server
 from mcp.types import Tool, TextContent
 from mcp.server.stdio import stdio_server
 
-from .packet_capture import PacketCapture, list_interfaces
-from .message_queue import PacketProducerContext
+from client.packet_capture import PacketCapture, list_interfaces
+from client.message_queue import PacketProducerContext
 
 # 클라이언트 ID (호스트명 기반)
 CLIENT_ID = os.getenv("CLIENT_ID", socket.gethostname())

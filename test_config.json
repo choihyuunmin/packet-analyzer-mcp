@@ -1,0 +1,12 @@
+{
+  "globalShortcut": "Cmd+Space",
+  "mcpServers": {
+    "test-client": {
+      "command": "uv",
+      "args": ["run", "--directory", "/home/choi/packet-analyzer-mcp", "python", "test_client.py"],
+      "env": {
+        "CLIENT_ID": "choi1"
+      }
+    }
+  }
+}
