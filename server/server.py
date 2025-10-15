@@ -1,10 +1,15 @@
 import asyncio
 import json
+import os
 from datetime import datetime, timedelta
 from typing import Any, Optional
+from dotenv import load_dotenv
 from mcp.server import Server
 from mcp.types import Tool, TextContent
 from mcp.server.stdio import stdio_server
+
+# .env 파일 로드
+load_dotenv()
 
 from .database import PacketDatabase
 from .message_queue import start_consumer_thread

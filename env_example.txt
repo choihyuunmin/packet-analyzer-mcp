@@ -1,0 +1,18 @@
+# 서버 설정 (PostgreSQL + Kafka)
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=packet_analyzer
+POSTGRES_USER=packet_user
+POSTGRES_PASSWORD=packet_password
+
+# Kafka 설정
+KAFKA_BROKERS=localhost:9092
+KAFKA_TOPIC=packet_topic
+KAFKA_GROUP_ID=packet_analyzer_group
+
+# 외부 API 키 (선택사항)
+NVD_API_KEY=your_nvd_api_key_here
+ABUSEIPDB_API_KEY=your_abuseipdb_api_key_here
+
+# 클라이언트 설정
+CLIENT_ID=choi1

@@ -85,12 +85,14 @@ class ThreatIntelligenceRAG:
         severity: str,
         description: str,
         source: str = "manual",
-        metadata: Optional[Dict[str, Any]] = None
     ) -> int:
         """취약 IP 추가"""
         # 설명 기반 임베딩 생성
         embedding_text = f"{threat_type} {severity} {description} {ip_address}"
         embedding = self.generate_embedding(embedding_text)
+        
+        # 벡터를 pgvector 형식으로 변환
+        embedding_vector = f"[{','.join(map(str, embedding))}]"
         
         async with self.pool.acquire() as conn:
             # 중복 체크 및 업데이트
@@ -104,21 +106,21 @@ class ThreatIntelligenceRAG:
                 await conn.execute("""
                     UPDATE threat_ips 
                     SET threat_type = $2, severity = $3, description = $4,
-                        source = $5, metadata = $6, embedding = $7,
+                        source = $5, embedding = $6::vector,
                         last_updated = CURRENT_TIMESTAMP, is_active = TRUE
                     WHERE ip_address = $1
                 """, ip_address, threat_type, severity, description, 
-                    source, metadata, embedding)
+                    source, embedding_vector)
                 return existing['id']
             else:
                 # 새 레코드 삽입
                 row = await conn.fetchrow("""
                     INSERT INTO threat_ips 
-                    (ip_address, threat_type, severity, description, source, metadata, embedding)
-                    VALUES ($1, $2, $3, $4, $5, $6, $7)
+                    (ip_address, threat_type, severity, description, source, embedding)
+                    VALUES ($1, $2, $3, $4, $5, $6::vector)
                     RETURNING id
                 """, ip_address, threat_type, severity, description, 
-                    source, metadata, embedding)
+                    source, embedding_vector)
                 return row['id']
     
     async def batch_add_threat_ips(self, threat_ips: List[Dict[str, Any]]) -> Dict[str, int]:
@@ -135,7 +137,6 @@ class ThreatIntelligenceRAG:
                     severity=ip_data.get('severity', 'MEDIUM'),
                     description=ip_data.get('description', ''),
                     source=ip_data.get('source', 'batch_import'),
-                    metadata=ip_data.get('metadata')
                 )
                 added += 1
             except Exception as e:
@@ -154,7 +155,7 @@ class ThreatIntelligenceRAG:
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow("""
                 SELECT id, ip_address, threat_type, severity, description, 
-                       source, metadata, first_seen, last_updated
+                       source, first_seen, last_updated
                 FROM threat_ips
                 WHERE ip_address = $1 AND is_active = TRUE
             """, ip_address)
@@ -168,7 +169,7 @@ class ThreatIntelligenceRAG:
         async with self.pool.acquire() as conn:
             rows = await conn.fetch("""
                 SELECT id, ip_address, threat_type, severity, description, 
-                       source, metadata, first_seen, last_updated
+                       source, first_seen, last_updated
                 FROM threat_ips
                 WHERE ip_address = ANY($1) AND is_active = TRUE
             """, ip_addresses)
@@ -185,16 +186,19 @@ class ThreatIntelligenceRAG:
         # 쿼리 임베딩 생성
         query_embedding = self.generate_embedding(query)
         
+        # 벡터를 pgvector 형식으로 변환
+        query_vector = f"[{','.join(map(str, query_embedding))}]"
+        
         async with self.pool.acquire() as conn:
             # 기본 쿼리
             sql = """
                 SELECT id, ip_address, threat_type, severity, description, 
-                       source, metadata, first_seen, last_updated,
+                       source, first_seen, last_updated,
                        1 - (embedding <=> $1::vector) as similarity
                 FROM threat_ips
                 WHERE is_active = TRUE
             """
-            params = [query_embedding]
+            params = [query_vector]
             param_count = 2
             
             # 심각도 필터

@@ -2,8 +2,6 @@ import requests
 import os
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timedelta
-
-
 class CVEClient:
     """NVD CVE API 클라이언트"""
     

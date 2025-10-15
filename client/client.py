@@ -3,9 +3,13 @@ import json
 import os
 import socket
 from typing import Any
+from dotenv import load_dotenv
 from mcp.server import Server
 from mcp.types import Tool, TextContent
 from mcp.server.stdio import stdio_server
+
+# .env 파일 로드
+load_dotenv()
 
 from client.packet_capture import PacketCapture, list_interfaces
 from client.message_queue import PacketProducerContext
