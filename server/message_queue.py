@@ -1,4 +1,3 @@
-"""Kafka 메시지 큐 컨슈머"""
 from kafka import KafkaConsumer
 import json
 import asyncio

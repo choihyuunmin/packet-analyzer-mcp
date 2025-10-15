@@ -1,4 +1,3 @@
-"""tcpdump를 사용한 패킷 캡처"""
 import subprocess
 import json
 import os

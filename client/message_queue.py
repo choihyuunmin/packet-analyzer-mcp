@@ -1,4 +1,3 @@
-"""Kafka 메시지 큐 프로듀서"""
 from kafka import KafkaProducer
 import json
 import os

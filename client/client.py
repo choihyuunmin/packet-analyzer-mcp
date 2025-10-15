@@ -1,4 +1,3 @@
-"""클라이언트 MCP 서버 - 패킷 캡처"""
 import asyncio
 import json
 import os

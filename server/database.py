@@ -1,4 +1,3 @@
-"""PostgreSQL 데이터베이스 연결 및 스키마 관리"""
 import asyncpg
 import os
 from typing import Optional, List, Dict, Any

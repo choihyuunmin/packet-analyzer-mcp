@@ -1,4 +1,3 @@
-"""외부 보안 API 클라이언트"""
 import requests
 import os
 from typing import Dict, Any, List, Optional

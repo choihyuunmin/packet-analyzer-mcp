@@ -1,12 +1,3 @@
-"""
-Packet Analyzer MCP - 네트워크 패킷 분석 시스템
-
-이 패키지는 서버와 클라이언트로 구성된 네트워크 패킷 분석 시스템입니다.
-
-서버 실행: python -m server.server
-클라이언트 실행: python -m client.client
-"""
-
 def main():
     """메인 함수 - 사용 방법 안내"""
     print("=" * 60)

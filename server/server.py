@@ -1,4 +1,3 @@
-"""서버 MCP 서버 - 패킷 분석"""
 import asyncio
 import json
 from datetime import datetime, timedelta

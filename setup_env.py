@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-환경 변수 설정 도구
-.env 파일을 생성하고 설정을 도와주는 스크립트
-"""
 
 import os
 import sys
