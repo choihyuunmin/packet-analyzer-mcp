@@ -1,0 +1,41 @@
+# systemd 서비스 파일 - 자동 패킷 캡처를 시스템 서비스로 실행
+#
+# 설치 방법:
+#   1. 이 파일을 편집하여 경로를 수정
+#   2. sudo cp packet_daemon.service /etc/systemd/system/
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable packet_daemon
+#   5. sudo systemctl start packet_daemon
+#
+# 상태 확인:
+#   sudo systemctl status packet_daemon
+#
+# 로그 확인:
+#   sudo journalctl -u packet_daemon -f
+
+[Unit]
+Description=Packet Analyzer Auto Capture Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/path/to/packet-analyzer-mcp/client
+ExecStart=/usr/bin/python3 -m client.auto_capture --interval 60 --count 100
+
+# 환경 변수 설정
+Environment="CLIENT_ID=vm-client-01"
+Environment="KAFKA_BROKERS=your_server_ip:9092"
+Environment="KAFKA_TOPIC=packet_topic"
+
+# 재시작 설정
+Restart=always
+RestartSec=10
+
+# 로깅
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
